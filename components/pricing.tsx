@@ -144,23 +144,23 @@ export function Pricing() {
   const handleAgencyAction = () => toast('Reaching sales team...', '📩')
   
   return (
-    <section className="py-24 px-12 bg-[#FAFAF7]" id="pricing">
+    <section className="py-20 md:py-24 px-5 md:px-12 bg-[#FAFAF7]" id="pricing">
       <div className="max-w-[1100px] mx-auto">
-        <div className="text-center mb-14">
+        <div className="text-center mb-10 md:mb-14">
           <div ref={eyebrowRef} className={`text-[11px] font-bold tracking-[2px] uppercase text-[#1A56FF] mb-4 flex items-center gap-2 justify-center reveal ${eyebrowInView ? 'in' : ''}`}>
             <span className="w-6 h-[2px] bg-gradient-to-r from-[#1A56FF] to-[#7C3AFF] rounded-full" />
             Pricing Plans
             <span className="w-6 h-[2px] bg-gradient-to-l from-[#1A56FF] to-[#7C3AFF] rounded-full" />
           </div>
-          <h2 ref={headingRef} className={`font-display text-[clamp(36px,4.5vw,56px)] font-bold tracking-[-2.5px] leading-[1.05] mb-4 reveal delay-1 ${headingInView ? 'in' : ''}`}>
+          <h2 ref={headingRef} className={`font-display text-[32px] md:text-[clamp(36px,4.5vw,56px)] font-bold tracking-[-1.5px] md:tracking-[-2.5px] leading-[1.1] mb-4 reveal delay-1 ${headingInView ? 'in' : ''}`}>
             Simple, transparent pricing
           </h2>
-          <p ref={subRef} className={`text-[17px] text-[#6B6B7B] max-w-[480px] mx-auto leading-[1.6] reveal delay-2 ${subInView ? 'in' : ''}`}>
+          <p ref={subRef} className={`text-[15px] md:text-[17px] text-[#6B6B7B] max-w-[480px] mx-auto leading-[1.6] reveal delay-2 ${subInView ? 'in' : ''}`}>
             Start free with 5 generations per day. Upgrade to Pro or Agency for more power.
           </p>
         </div>
         
-        <div ref={gridRef} className={`grid grid-cols-3 gap-6 items-start reveal delay-3 ${gridInView ? 'in' : ''}`}>
+        <div ref={gridRef} className={`grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 items-start reveal delay-3 ${gridInView ? 'in' : ''}`}>
           {PLANS.map((plan) => (
             <PlanCard 
               key={plan.tier} 
@@ -171,7 +171,7 @@ export function Pricing() {
         </div>
         
         {/* Trust badges */}
-        <div className="flex items-center justify-center gap-8 mt-14 text-[13px] text-[#999]">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mt-12 md:mt-14 text-[13px] text-[#999]">
           <div className="flex items-center gap-2">
             <span className="text-[#22C55E]">✓</span>
             No credit card required

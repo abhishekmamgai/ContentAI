@@ -26,24 +26,24 @@ export function HowItWorks() {
   const { ref: stepsRef, inView: stepsInView } = useInView()
   
   return (
-    <section className="py-[100px] px-12 bg-[#FAFAF7]">
+    <section className="py-20 md:py-[100px] px-5 md:px-12 bg-[#FAFAF7]">
       <div className="max-w-[1100px] mx-auto">
-        <div ref={eyebrowRef} className={`text-xs font-semibold tracking-[1.5px] uppercase text-[#A0A0B0] mb-3.5 flex items-center gap-2 justify-center reveal ${eyebrowInView ? 'in' : ''}`}>
+        <div ref={eyebrowRef} className={`text-[11px] md:text-xs font-semibold tracking-[1.5px] uppercase text-[#A0A0B0] mb-3.5 flex items-center gap-2 justify-center reveal ${eyebrowInView ? 'in' : ''}`}>
           <span className="w-5 h-[1.5px] bg-gradient-to-r from-[#1A56FF] to-[#7C3AFF] rounded-sm" />
           Process
         </div>
-        <h2 ref={headingRef} className={`font-display text-[clamp(32px,4vw,52px)] font-bold tracking-[-2px] leading-[1.05] mb-[52px] text-center reveal delay-1 ${headingInView ? 'in' : ''}`}>
+        <h2 ref={headingRef} className={`font-display text-[32px] md:text-[clamp(32px,4vw,52px)] font-bold tracking-[-1.5px] md:tracking-[-2px] leading-[1.1] mb-10 md:mb-[52px] text-center reveal delay-1 ${headingInView ? 'in' : ''}`}>
           Three steps.<br /><em className="font-normal text-[#6B6B7B] not-italic">Infinite content.</em>
         </h2>
         
         <div 
           ref={stepsRef}
-          className={`grid grid-cols-3 bg-[rgba(0,0,0,0.07)] border border-[rgba(0,0,0,0.07)] rounded-[20px] overflow-hidden max-w-[900px] mx-auto reveal delay-2 ${stepsInView ? 'in' : ''}`}
+          className={`flex flex-col md:grid md:grid-cols-3 bg-[rgba(0,0,0,0.07)] border border-[rgba(0,0,0,0.07)] rounded-[20px] overflow-hidden max-w-[900px] mx-auto reveal delay-2 ${stepsInView ? 'in' : ''}`}
           style={{ gap: '1px' }}
         >
           {STEPS.map((step) => (
             <div key={step.num} className="bg-white py-10 px-9 relative">
-              <div className="font-serif text-[72px] font-normal italic text-[rgba(26,86,255,0.1)] leading-none mb-4 tracking-[-3px]">
+              <div className="font-serif text-[64px] md:text-[72px] font-normal italic text-[rgba(26,86,255,0.1)] leading-none mb-4 tracking-[-3px]">
                 {step.num}
               </div>
               <div className="font-display text-[18px] font-bold mb-2.5 tracking-[-0.3px]">

@@ -63,47 +63,47 @@ export default function BlogPage() {
       <CustomCursor />
       <Navbar />
       
-      <main className="pt-32 pb-24 px-8 max-w-[1200px] mx-auto">
-        <div className="text-center mb-20 animate-fade-up">
-          <h1 className="font-serif text-[clamp(44px,5vw,72px)] italic leading-[1.1] text-[#0C0C14] mb-6 tracking-[-1.5px]">
+      <main className="pt-28 md:pt-32 pb-20 md:pb-24 px-5 md:px-12 max-w-[1200px] mx-auto overflow-hidden">
+        <div className="text-center mb-12 md:mb-20 animate-fade-up">
+          <h1 className="font-serif text-[44px] md:text-[clamp(44px,5vw,72px)] italic leading-[1.1] text-[#0C0C14] mb-6 tracking-[-1.5px]">
             Content Marketing <span className="gradient-text not-italic">Blog</span>
           </h1>
-          <p className="text-[18px] text-[#6B6B7B] font-light max-w-[600px] mx-auto">
+          <p className="text-[16px] md:text-[18px] text-[#6B6B7B] font-light max-w-[600px] mx-auto leading-relaxed">
             Insights for Indian creators and marketers to scale their content game with AI and strategy.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {blogPosts.map((post, idx) => (
             <div 
               key={idx}
-              className="group bg-white border border-[rgba(0,0,0,0.06)] rounded-[24px] p-8 transition-all hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] hover:-translate-y-1 reveal in"
+              className="group bg-white border border-[rgba(0,0,0,0.06)] rounded-[24px] p-7 md:p-8 transition-all hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] hover:-translate-y-1 reveal in"
               style={{ transitionDelay: `${idx * 0.1}s` }}
             >
               <div className="flex items-center justify-between mb-5">
-                <span className="bg-[rgba(26,86,255,0.08)] text-[#1A56FF] text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="bg-[rgba(26,86,255,0.08)] text-[#1A56FF] text-[10px] md:text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                   {post.category}
                 </span>
-                <span className="text-[12px] text-[#A0A0B0]">
+                <span className="text-[11px] md:text-[12px] text-[#A0A0B0]">
                   {post.date}
                 </span>
               </div>
-              <h3 className="text-[20px] font-display font-extrabold leading-[1.4] text-[#0C0C14] mb-4 group-hover:text-[#1A56FF] transition-colors">
+              <h3 className="text-[19px] md:text-[20px] font-display font-extrabold leading-[1.4] text-[#0C0C14] mb-4 group-hover:text-[#1A56FF] transition-colors">
                 {post.title}
               </h3>
-              <p className="text-[14.5px] text-[#6B6B7B] leading-[1.6] line-clamp-2 mb-6">
+              <p className="text-[14px] md:text-[14.5px] text-[#6B6B7B] leading-[1.6] line-clamp-2 mb-6 font-light">
                 {post.description}
               </p>
               <div className="flex flex-col gap-3 mt-auto pt-6 border-t border-[rgba(0,0,0,0.04)]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[12px] text-[#A0A0B0]">{post.readTime}</span>
-                  <a href="#" className="text-[14px] font-bold tracking-tight text-[#1A56FF] no-underline flex items-center gap-1 hover:gap-2 transition-all">
+                  <span className="text-[11px] md:text-[12px] text-[#A0A0B0]">{post.readTime}</span>
+                  <a href="#" className="text-[13px] md:text-[14px] font-bold tracking-tight text-[#1A56FF] no-underline flex items-center gap-1 hover:gap-2 transition-all">
                     Read More <span>→</span>
                   </a>
                 </div>
                 <Link 
                   href={`/?idea=${encodeURIComponent(post.idea)}#generator`}
-                  className="w-full inline-flex items-center justify-center py-2 rounded-lg text-[12px] font-bold bg-[#1A56FF10] text-[#1A56FF] border border-transparent transition-all hover:bg-[#1A56FF] hover:text-white no-underline"
+                  className="w-full inline-flex items-center justify-center py-2.5 rounded-lg text-[12px] font-bold bg-[#1A56FF10] text-[#1A56FF] border border-transparent transition-all hover:bg-[#1A56FF] hover:text-white no-underline"
                 >
                   Try this idea in Generator
                 </Link>

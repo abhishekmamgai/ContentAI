@@ -47,10 +47,10 @@ export function Footer() {
 
       {/* Main Footer */}
       <div ref={footerRef} className={`relative reveal ${footerInView ? 'in' : ''}`}>
-        <div className="max-w-[1200px] mx-auto px-8 py-16">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
-            <div className="lg:col-span-2">
+            <div className="md:col-span-2 lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left">
               <div className="font-display text-[24px] font-extrabold flex items-center gap-3 mb-5">
                 <img 
                   src="/contentai-logo.png" 
@@ -59,14 +59,14 @@ export function Footer() {
                 />
                 ContentAI
               </div>
-              <p className="text-[#8B8B9B] text-[14.5px] leading-[1.75] mb-6 max-w-[300px]">
+              <p className="text-[#8B8B9B] text-[14.5px] leading-[1.75] mb-8 max-w-[340px]">
                 AI-powered content generation built for the Indian market. Create scroll-stopping social media content in Hindi, English, and Hinglish.
               </p>
 
               {/* Newsletter */}
-              <div className="mb-8">
-                <p className="text-[13px] font-semibold mb-3 text-[#CCC]">Get weekly content tips</p>
-                <form onSubmit={handleSubscribe} className="flex gap-2">
+              <div className="mb-10 w-full max-w-[340px]">
+                <p className="text-[13px] font-semibold mb-3.5 text-[#CCC]">Get weekly content tips</p>
+                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="email"
                     value={email}
@@ -76,7 +76,7 @@ export function Footer() {
                   />
                   <button
                     type="submit"
-                    className="gradient-bg px-5 py-3 rounded-lg text-[13px] font-bold hover:opacity-90 transition-opacity whitespace-nowrap cursor-none"
+                    className="gradient-bg px-6 py-3 rounded-lg text-[13px] font-bold hover:opacity-90 transition-opacity whitespace-nowrap cursor-none"
                   >
                     {subscribed ? 'Subscribed!' : 'Subscribe'}
                   </button>
@@ -84,7 +84,7 @@ export function Footer() {
               </div>
 
               {/* Social Links */}
-              <div className="flex gap-2.5">
+              <div className="flex gap-2.5 justify-center md:justify-start">
                 {[
                   { name: 'Twitter', icon: '𝕏' },
                   { name: 'LinkedIn', icon: 'in' },
@@ -105,41 +105,42 @@ export function Footer() {
             </div>
 
             {/* Links Columns */}
-            {Object.entries(footerLinks).map(([category, links]) => (
-              <div key={category}>
-                <h4 className="text-[12px] font-bold text-[#888] mb-5 uppercase tracking-[1.5px]">
-                  {category}
-                </h4>
-                <ul className="space-y-3.5">
-                  {links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-[14px] text-[#8B8B9B] hover:text-white transition-colors cursor-none"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:contents gap-y-10 gap-x-5 lg:gap-8 lg:col-span-4">
+              {Object.entries(footerLinks).map(([category, links]) => (
+                <div key={category}>
+                  <h4 className="text-[11px] font-bold text-[#888] mb-5 uppercase tracking-[1.5px]">
+                    {category}
+                  </h4>
+                  <ul className="space-y-3.5">
+                    {links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          className="text-[14px] text-[#8B8B9B] hover:text-white transition-colors cursor-none"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[rgba(255,255,255,0.06)]">
-          <div className="max-w-[1200px] mx-auto px-8 py-6 flex flex-col lg:flex-row items-center justify-between gap-5">
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-[13px] text-[#6B6B7B]">
-              <span>© 2026 ContentAI by ASK Tech, New Delhi</span>
-              <span className="hidden lg:inline text-[#333]">•</span>
+        <div className="border-t border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.2)]">
+          <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-5">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-x-4 md:gap-x-6 gap-y-3 text-[13px] text-[#6B6B7B] text-center md:text-left">
+              <span>© 2026 ContentAI by ASK Tech</span>
+              <span className="hidden sm:inline text-[#222]">•</span>
               <span>Made with ❤️ in India</span>
-              <span className="hidden lg:inline text-[#333]">•</span>
-              <span>New Delhi &amp; Gurgaon</span>
+              <span className="hidden sm:inline text-[#222]">•</span>
+              <span>New Delhi & Gurgaon</span>
             </div>
 
             <div className="flex items-center gap-5">
-
               <a
                 href="mailto:Infoasktechbusiness@gmail.com"
                 className="text-[13px] text-[#8B8B9B] hover:text-white transition-colors font-medium cursor-none"

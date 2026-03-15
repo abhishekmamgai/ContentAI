@@ -75,20 +75,20 @@ export function Features() {
   const { ref: subRef, inView: subInView } = useInView()
   
   return (
-    <section className="py-[100px] px-12 bg-white" id="features">
+    <section className="py-20 md:py-[100px] px-5 md:px-12 bg-white" id="features">
       <div className="max-w-[1100px] mx-auto">
-        <div ref={eyebrowRef} className={`text-xs font-semibold tracking-[1.5px] uppercase text-[#A0A0B0] mb-3.5 flex items-center gap-2 reveal ${eyebrowInView ? 'in' : ''}`}>
+        <div ref={eyebrowRef} className={`text-[11px] md:text-xs font-semibold tracking-[1.5px] uppercase text-[#A0A0B0] mb-3.5 flex items-center gap-2 reveal ${eyebrowInView ? 'in' : ''}`}>
           <span className="w-5 h-[1.5px] bg-gradient-to-r from-[#1A56FF] to-[#7C3AFF] rounded-sm" />
           Why ContentAI
         </div>
-        <h2 ref={headingRef} className={`font-display text-[clamp(32px,4vw,52px)] font-bold tracking-[-2px] leading-[1.05] mb-3 reveal delay-1 ${headingInView ? 'in' : ''}`}>
+        <h2 ref={headingRef} className={`font-display text-[32px] md:text-[clamp(32px,4vw,52px)] font-bold tracking-[-1.5px] md:tracking-[-2px] leading-[1.1] mb-3 reveal delay-1 ${headingInView ? 'in' : ''}`}>
           Built for creators<br /><em className="font-normal text-[#6B6B7B] not-italic">who mean business.</em>
         </h2>
-        <p ref={subRef} className={`text-base text-[#6B6B7B] font-light mb-[52px] reveal delay-2 ${subInView ? 'in' : ''}`}>
+        <p ref={subRef} className={`text-[15px] md:text-base text-[#6B6B7B] font-light mb-10 md:mb-[52px] reveal delay-2 ${subInView ? 'in' : ''}`}>
           Every feature has a reason. No bloat, no noise.
         </p>
         
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {FEATURES.map((feature, i) => (
             <FeatureCard key={feature.n} feature={feature} delay={0.06 * (i + 1)} />
           ))}

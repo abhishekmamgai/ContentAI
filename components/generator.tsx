@@ -351,20 +351,20 @@ Output ONLY the image prompt. Nothing else.`)
       )}
     
       <section ref={sectionRef} className="bg-[#FAFAF8] pt-20 pb-0" id="generator">
-        <div className="max-w-[1200px] mx-auto px-12 pb-10">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-12 pb-10">
           <div ref={eyebrowRef} className={`text-[11px] font-bold tracking-[1.8px] uppercase text-[#BBB] mb-3 flex items-center gap-2 reveal ${eyebrowInView ? 'in' : ''}`}>
             <span className="w-4 h-0.5 bg-[#1A56FF] rounded-sm" />
             Live Generator
           </div>
-          <h2 ref={headingRef} className={`font-display text-[clamp(28px,3.8vw,46px)] font-bold tracking-[-2px] leading-[1.05] mb-2 reveal delay-1 ${headingInView ? 'in' : ''}`}>
+          <h2 ref={headingRef} className={`font-display text-[28px] md:text-[clamp(28px,3.8vw,46px)] font-bold tracking-[-1.5px] md:tracking-[-2px] leading-[1.1] mb-2 reveal delay-1 ${headingInView ? 'in' : ''}`}>
             Generate. Copy. Publish.<br /><em className="font-normal text-[#BBB] not-italic font-light">Zero setup. Just generate.</em>
           </h2>
         </div>
         
-        <div ref={shellRef} className={`max-w-[1200px] mx-12 grid grid-cols-[280px_1fr] min-h-[680px] border border-[rgba(0,0,0,0.1)] rounded-t-[20px] overflow-hidden shadow-[0_-4px_40px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.04)] reveal delay-3 ${shellInView ? 'in' : ''}`}>
+        <div ref={shellRef} className={`max-w-[1200px] mx-5 md:mx-12 flex flex-col md:grid md:grid-cols-[280px_1fr] min-h-[600px] md:min-h-[680px] border border-[rgba(0,0,0,0.1)] rounded-t-[20px] overflow-hidden shadow-[0_-4px_40px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.04)] reveal delay-3 ${shellInView ? 'in' : ''}`}>
           
           {/* Sidebar */}
-          <div className="bg-[#1C1C1C] flex flex-col border-r border-[rgba(255,255,255,0.06)]">
+          <div className="bg-[#1C1C1C] flex flex-col border-b md:border-b-0 md:border-r border-[rgba(255,255,255,0.06)] max-h-[400px] md:max-h-none overflow-hidden">
             {/* Sidebar Top */}
             <div className="p-[18px_18px_14px] border-b border-[rgba(255,255,255,0.06)] flex items-center justify-between">
               <div className="flex items-center gap-2 font-display text-[15px] font-bold text-white tracking-tight">
@@ -515,7 +515,7 @@ Output ONLY the image prompt. Nothing else.`)
           {/* Main Panel */}
           <div className="bg-white flex flex-col">
             {/* Topbar */}
-            <div className="h-[52px] border-b border-[rgba(0,0,0,0.07)] flex items-center px-[22px] gap-3 bg-white flex-shrink-0">
+            <div className="h-auto md:h-[52px] border-b border-[rgba(0,0,0,0.07)] flex flex-col md:flex-row md:items-center px-4 md:px-[22px] py-3 md:py-0 gap-3 bg-white flex-shrink-0">
               <div className="text-[13.5px] font-semibold text-[#1a1a1a] flex items-center gap-2">
                 Content Generator
                 <span className="bg-[#FAFAF8] border border-[rgba(0,0,0,0.08)] rounded-md py-[3px] px-2.5 text-[11px] font-semibold text-[#888] tracking-wide">Gemini 1.5</span>
@@ -524,11 +524,11 @@ Output ONLY the image prompt. Nothing else.`)
                   Generating
                 </span>
               </div>
-              <div className="flex gap-[5px] ml-auto">
-                <button onClick={() => handleCopy()} title="Copy last" className="w-[30px] h-[30px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[13px] flex items-center justify-center transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">⎘</button>
-                <button onClick={handleGenerate} title="Regenerate" className="w-[30px] h-[30px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[13px] flex items-center justify-center transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">↻</button>
-                <button onClick={handleDownload} title="Download" className="w-[30px] h-[30px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[13px] flex items-center justify-center transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">↓</button>
-                <button onClick={handleImagePrompt} title="Image Prompt" className="h-[30px] px-[11px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[11.5px] font-semibold flex items-center justify-center gap-1 transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">🎨 Image Prompt</button>
+              <div className="flex gap-[5px] md:ml-auto">
+                <button onClick={() => handleCopy()} title="Copy last" className="flex-1 md:w-[30px] h-[30px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[13px] flex items-center justify-center transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">⎘</button>
+                <button onClick={handleGenerate} title="Regenerate" className="flex-1 md:w-[30px] h-[30px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[13px] flex items-center justify-center transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">↻</button>
+                <button onClick={handleDownload} title="Download" className="flex-1 md:w-[30px] h-[30px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[13px] flex items-center justify-center transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">↓</button>
+                <button onClick={handleImagePrompt} title="Image Prompt" className="flex-[2] md:h-[30px] px-[11px] border border-[rgba(0,0,0,0.09)] rounded-[7px] bg-transparent text-[#888] text-[11.5px] font-semibold flex items-center justify-center gap-1 transition-all hover:border-[rgba(26,86,255,0.3)] hover:text-[#1A56FF] hover:bg-[rgba(26,86,255,0.04)] cursor-none">🎨 Prompt</button>
               </div>
             </div>
             
@@ -549,14 +549,14 @@ Output ONLY the image prompt. Nothing else.`)
                   msg.type === 'user' ? (
                     <div key={msg.id} className="flex justify-end animate-msg-in">
                       <div>
-                        <div className="max-w-[72%] bg-[#F5F5F3] border border-[rgba(0,0,0,0.08)] rounded-[16px_16px_4px_16px] py-3 px-4 text-sm leading-[1.6] text-[#1a1a1a]">
+                        <div className="max-w-full md:max-w-[72%] bg-[#F5F5F3] border border-[rgba(0,0,0,0.08)] rounded-[16px_16px_4px_16px] py-3 px-4 text-sm leading-[1.6] text-[#1a1a1a]">
                           {msg.content}
                         </div>
-                        <div className="text-[11px] text-[#CCC] mt-[5px] text-right flex justify-end gap-2 items-center">
+                        <div className="text-[11px] text-[#CCC] mt-[5px] text-right flex flex-wrap justify-end gap-1 px-1">
                           <span>{msg.platform}</span>
-                          <span>·</span>
+                          <span className="opacity-40">·</span>
                           <span>{msg.tone}</span>
-                          <span>·</span>
+                          <span className="opacity-40">·</span>
                           <span>{msg.language}</span>
                         </div>
                       </div>

@@ -58,12 +58,12 @@ export default function TemplatesPage() {
       <CustomCursor />
       <Navbar />
       
-      <main className="pt-32 pb-24 px-8 max-w-[1200px] mx-auto">
-        <div className="text-center mb-20 animate-fade-up">
-          <h1 className="font-serif text-[clamp(44px,5vw,72px)] italic leading-[1.1] text-[#0C0C14] mb-6 tracking-[-1.5px]">
+      <main className="pt-28 md:pt-32 pb-20 md:pb-24 px-5 md:px-12 max-w-[1200px] mx-auto overflow-hidden">
+        <div className="text-center mb-12 md:mb-20 animate-fade-up">
+          <h1 className="font-serif text-[44px] md:text-[clamp(44px,5vw,72px)] italic leading-[1.1] text-[#0C0C14] mb-6 tracking-[-1.5px]">
             Content <span className="gradient-text not-italic">Templates</span>
           </h1>
-          <p className="text-[18px] text-[#6B6B7B] font-light max-w-[600px] mx-auto">
+          <p className="text-[16px] md:text-[18px] text-[#6B6B7B] font-light max-w-[600px] mx-auto leading-relaxed">
             Ready-made frameworks for every occasion. Plug and play for instant results.
           </p>
         </div>
@@ -83,7 +83,7 @@ export default function TemplatesPage() {
               <h3 className="text-[18px] font-display font-extrabold text-[#0C0C14] mb-3 group-hover:text-[#1A56FF] transition-colors">
                 {tpl.name}
               </h3>
-              <p className="text-[13.5px] text-[#6B6B7B] leading-[1.6] mb-8">
+              <p className="text-[13.5px] text-[#6B6B7B] leading-[1.6] mb-8 font-light">
                 {tpl.desc}
               </p>
               <Link 
