@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-alt: #F2F2EC;
+  --ink-primary: #0C0C14;
+  --ink-secondary: #6B6B7B;
+  --ink-tertiary: #A0A0B0;
+  --accent-blue: #1A56FF;
+  --accent-purple: #7C3AFF;
+  --success: #00C9A7;
+  --error: #DC2626;
+  --line: rgba(0,0,0,0.07);
+  --line-strong: rgba(0,0,0,0.14);
+  --radius: 0.625rem;
+  
+  --foreground: var(--ink-primary);
+  --card: var(--surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--accent-blue);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface-alt);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--surface-alt);
+  --muted-foreground: var(--ink-secondary);
+  --accent: var(--surface-alt);
+  --accent-foreground: var(--ink-primary);
+  --destructive: var(--error);
+  --destructive-foreground: var(--error);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--accent-blue);
+}
+
+@theme inline {
+  --font-sans: 'Geist', var(--font-geist), system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', var(--font-instrument), Georgia, serif;
+  --font-display: 'Bricolage Grotesque', var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', var(--font-jetbrains), monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 100px;
+}
+
+/* Cursor styles */
+.hovering .cursor-ring {
+  width: 60px !important;
+  height: 60px !important;
+  background: rgba(26,86,255,0.06);
+  border-color: rgba(26,86,255,0.5);
+}
+
+/* Animation keyframes */
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes beam {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes lpulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease both;
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.animate-beam {
+  animation: beam 0.85s steps(1) infinite;
+}
+
+.animate-pulse-dot {
+  animation: lpulse 1.5s ease-in-out infinite;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay classes */
+.delay-1 { transition-delay: 0.06s; animation-delay: 0.06s; }
+.delay-2 { transition-delay: 0.12s; animation-delay: 0.12s; }
+.delay-3 { transition-delay: 0.18s; animation-delay: 0.18s; }
+.delay-4 { transition-delay: 0.24s; animation-delay: 0.24s; }
+.delay-5 { transition-delay: 0.30s; animation-delay: 0.30s; }
+.delay-6 { transition-delay: 0.36s; animation-delay: 0.36s; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1A56FF, #7C3AFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient button */
+.gradient-bg {
+  background: linear-gradient(135deg, #1A56FF, #7C3AFF);
+}
+
+/* Toast animation */
+.toast-enter {
+  transform: translateX(-50%) translateY(80px);
+  opacity: 0;
+}
+
+.toast-active {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Message animations */
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.93); }
+  to { transform: scale(1); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-msg-in {
+  animation: msgIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-blink {
+  animation: blink 0.8s steps(1) infinite;
+}
